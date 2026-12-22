@@ -22,7 +22,11 @@ app.config["SESSION_COOKIE_HTTPONLY"]=True
 app.config["SESSION_COOKIE_SAMESITE"] = "None"
 app.config["SESSION_COOKIE_SECURE"] = False
 db=SQLAlchemy(app)
-CORS(app,supports_credentials=True)
+CORS(
+    app,
+    supports_credentials=True,
+    origins=["https://studymate-frontend-ktd1.onrender.com"]
+)
 
 class User(db.Model):
     id=db.Column(db.Integer,primary_key=True)
